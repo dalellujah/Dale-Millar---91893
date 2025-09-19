@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>  
+    <meta charset="UTF-8">
+    <title>{% block title %}UFC Hall of Fame Fighters{% endblock %}</title>
+    {% block styles %}
+    {% endblock %}
+</head>
+<body>
+    <header>
+        <h1>Welcome to the UFC Hall of Fame archive!</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/fighters/Modern">Modern Era</a></li>
+            <li><a href="/fighters/Pioneer">Pioneer Era</a></li>
+        </ul>
+    </nav>
+    <main>
+        {% block main %}
+        {% endblock %}  
+    </main>
+    <form method="POST" action="/search">
+        <input type="text" name="search" id="search" placeholder="Search fighters...">
+        <input type="submit" value="Search">
+    </form>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block title %}Home - UFC Hall of Fame Fighters{% endblock %}
+
+{% block main %}
+<p>Welcome to the UFC Hall of Fame Fighters fan website. Explore a list of all fighters in the UFC's Hall of Fame.</p>
+<p>Discover the Pioneer fighters who helped the sport grow and the Modern fighters who are shaping its future.</p>
+<p>Choose an era from the menu to view fighters.</p>
+{% endblock %}

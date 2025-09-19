@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<style>
+    body {
+        font-family: 'Ubuntu', 'Lucida Grande', sans-serif;
+        background-color: #000000;
+        margin: 20px;
+        line-height: 1.6;
+    }
+
+    h1, h2 {
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .fighter-card {
+        background-color: #000000;
+        border: 1px solid #9c0000;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .fighter-card h3 {
+        margin: 0;
+        color: #ffffff;
+        font-size: 1.2em;
+    }
+
+    .fighter-card p {
+        margin: 5px 0;
+        color: #940000;
+    }
+
+    .fighter-card .label {
+        font-weight: bold;
+        color: #ffffff;
+    }
+
+    nav {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: #761a1a;
+    }
+
+    footer {
+        text-align: center;
+        color: #7c0000;
+        margin-top: 20px;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+    }
+</style>
+{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block main %}
+<h1>{{ title }}</h1>
+
+{% if fighters %}
+<div id="fighter-container">
+    {% for fighter in fighters %}
+    <div class="fighter-card">
+        <h3>{{ fighter[1] }} {{ fighter[2] }}</h3>
+        <p><span class="label">Division:</span> {{ fighter[3] }}</p>
+        <p><span class="label">Date of Induction:</span> {{ fighter[4] }} {{ fighter[5] }}</p>
+        <p><span class="label">Era:</span> {{ fighter[6] }}</p>
+        <p><span class="label">Nickname:</span> {{ fighter[7] | default('') }}</p>
+        <p><span class="label">Description:</span> {{ fighter[8] }}</p>
+        <p><span class="label">WLD:</span> {{ fighter[9] }}</p>
+        <p><span class="label">TKO:</span> {{ fighter[10] }}</p>
+        <p><span class="label">SUB:</span> {{ fighter[11] }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No fighters found for this era.</p>
+{% endif %}
+{% endblock %}
